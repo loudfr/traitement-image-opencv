@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP1 OpenCV - Louise</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem 6rem;
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+        
+        th, td {
+            border: 1px solid #FA9DBC;
+            padding: 8px;
+            text-align: center;
+            width: auto;
+        }
+        
+        th {
+            background-color: #FA9DBC;
+            font-weight: bold;
+        }
+        
+        canvas {
+            max-width: 180px;
+            max-height: 180px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        h2 {
+            padding: 2rem 0 0;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="display: flex; justify-content: center;">Bases de la bibliothèque OpenCV - TP1</h1>
+    <p style="display: flex; justify-content: center;">Hugo Rositi - 18 novembre 2025</p>
+    
+    <h2>1. OpenCV JS</h2>
+    <p>
+        Réaliser des opérations de base de traitements d'images :
+        1. Chargement d'images
+        2. Changement d'espaces couleurs
+        3. Seuillage interactif avec slider
+        En ayant recours à la bibliothèque OpenCV dans son implémentation en Javascript.
+        Vous récupérerez la bibliothèque à travers la documentation.   
+    </p>
+
+    <h2>2. Détection de contours</h2>
+    <table id="resultTable">
+        <thead>
+            <tr>
+                <th>Original</th>
+                <th>Prewitt</th>
+                <th>Sobel</th>
+                <th>Canny</th>
+                <th>Contour le + long</th>
+            </tr>
+        </thead>
+        <tbody> 
+        </tbody>
+    </table>
+
+    <h2>3. Fusion d'images</h2>
+    <table id="fusionTable">
+        <thead>
+            <tr>
+                <th>Apple (Original)</th>
+                <th>Orange (Original)</th>
+                <th>Fusion directe</th>
+                <th>Fusion par pondération</th>
+                <th>Fusion par pyramides</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><canvas id="apple_original"></canvas></td>
+                <td><canvas id="orange_original"></canvas></td>
+                <td><canvas id="direct_blend"></canvas></td>
+                <td><canvas id="weighted_blend"></canvas></td>
+                <td><canvas id="pyramid_blend"></canvas></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Détection par la couleur</h2>
+    
+    <div style="max-width: 1200px; margin: 20px auto;">
+        <h3>Contrôles HSV</h3>
+        <div style="margin-bottom: 20px;">
+            <label>H Min (0-179): <span id="hmin_val">0</span></label>
+            <input type="range" id="hmin" min="0" max="179" value="0" style="width: 100%;">
+            
+            <label>S Min (0-255): <span id="smin_val">0</span></label>
+            <input type="range" id="smin" min="0" max="255" value="0" style="width: 100%;">
+            
+            <label>V Min (0-255): <span id="vmin_val">0</span></label>
+            <input type="range" id="vmin" min="0" max="255" value="0" style="width: 100%;">
+            
+            <label>H Max (0-179): <span id="hmax_val">179</span></label>
+            <input type="range" id="hmax" min="0" max="179" value="179" style="width: 100%;">
+            
+            <label>S Max (0-255): <span id="smax_val">255</span></label>
+            <input type="range" id="smax" min="0" max="255" value="255" style="width: 100%;">
+            
+            <label>V Max (0-255): <span id="vmax_val">255</span></label>
+            <input type="range" id="vmax" min="0" max="255" value="255" style="width: 100%;">
+        </div>
+    </div>
+    
+    <table id="colorTable">
+        <thead>
+            <tr>
+                <th>a) Input RGB</th>
+                <th>b) Input HSV</th>
+                <th>c) Mask binaire</th>
+                <th>d) Résultat segmentation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><canvas id="color_original"></canvas></td>
+                <td><canvas id="color_hsv"></canvas></td>
+                <td><canvas id="color_mask"></canvas></td>
+                <td><canvas id="color_result"></canvas></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5. Détection d'objets géométriques</h2>
+    
+    <table id="shapesTable">
+        <thead>
+            <tr>
+                <th>a) Image input</th>
+                <th>b) Niveaux de gris</th>
+                <th>c) Image lissée</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><canvas id="shapes_original"></canvas></td>
+                <td><canvas id="shapes_gray"></canvas></td>
+                <td><canvas id="shapes_blur"></canvas></td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <table id="shapesTable2">
+        <thead>
+            <tr>
+                <th>d) Contours</th>
+                <th>e) Boîtes englobantes</th>
+                <th>f) Objets reconnus avec labels</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><canvas id="shapes_contours"></canvas></td>
+                <td><canvas id="shapes_boxes"></canvas></td>
+                <td><canvas id="shapes_labeled"></canvas></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script src="TP1.js"></script>
+    <script async src="https://docs.opencv.org/4.x/opencv.js" onload="onOpenCvReady();" type="text/javascript"></script>    
+   
+</body>
+</html>
